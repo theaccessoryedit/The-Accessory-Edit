@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Accessory Edit — Home &amp; Personal Accessories, Curated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #E7E9E1;
+    --card: #FBF9F4;
+    --ink: #22261F;
+    --ink-soft: #4A4F44;
+    --forest: #3C4A34;
+    --forest-deep: #2C3627;
+    --wine: #6E2E33;
+    --sand: #C9BBA0;
+    --hairline: rgba(34,38,31,0.16);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display{
+    font-family: 'Fraunces', serif;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  @media (max-width: 640px){
+    .wrap{ padding: 0 20px; }
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(231,233,225,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .logo{
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    font-style: italic;
+  }
+  .nav-links{
+    display: flex;
+    gap: 32px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .nav-links a{ transition: color 0.2s ease; }
+  .nav-links a:hover{ color: var(--forest); }
+  .nav-mobile-note{ display:none; }
+
+  @media (max-width: 640px){
+    .nav-links{ display: none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 88px 0 72px;
+  }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero h1{
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.04;
+  }
+  .hero p{
+    max-width: 46ch;
+    margin-top: 22px;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  .hero-cta{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    padding: 14px 26px;
+    background: var(--forest);
+    color: var(--card);
+    border-radius: 2px;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    transition: background 0.2s ease;
+  }
+  .hero-cta:hover{ background: var(--forest-deep); }
+
+  /* decorative weave graphic, pure CSS */
+  .weave{
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    overflow: hidden;
+  }
+  .weave-strip{
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    height: 34px;
+    background: var(--sand);
+    opacity: 0.55;
+  }
+  .weave-strip.forest{ background: var(--forest); opacity: 0.85; }
+  .weave-strip.wine{ background: var(--wine); opacity: 0.7; }
+  .weave-circle{
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    opacity: 0.18;
+  }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns: 1fr; gap: 40px; }
+    .weave{ aspect-ratio: 16/9; order: -1; }
+  }
+
+  /* ---------- statement strip ---------- */
+  .statement{
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 40px 0;
+  }
+  .statement p{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.6vw, 28px);
+    max-width: 58ch;
+    color: var(--forest-deep);
+  }
+
+  /* ---------- categories ---------- */
+  .section-head{
+    padding: 72px 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .section-head h2{
+    font-size: clamp(28px, 3.4vw, 38px);
+  }
+  .section-head .count{
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding-bottom: 6px;
+  }
+
+  .cat-grid{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: minmax(160px, auto);
+    gap: 1px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+  }
+  .cat-card{
+    background: var(--card);
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background 0.2s ease;
+  }
+  .cat-card:hover{ background: #F5F1E6; }
+  .cat-card h3{
+    font-size: 21px;
+    font-weight: 450;
+  }
+  .cat-card p{
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .cat-card .go{
+    margin-top: 18px;
+    font-size: 13.5px;
+    color: var(--forest);
+    border-bottom: 1px solid var(--forest);
+    width: fit-content;
+    padding-bottom: 1px;
+  }
+
+  .cat-1{ grid-column: span 3; grid-row: span 2; }
+  .cat-2{ grid-column: span 3; }
+  .cat-3{ grid-column: span 3; }
+  .cat-4{ grid-column: span 2; }
+  .cat-5{ grid-column: span 2; }
+  .cat-6{ grid-column: span 2; }
+
+  .cat-1 h3{ font-size: 26px; }
+
+  @media (max-width: 860px){
+    .cat-grid{ grid-template-columns: repeat(2, 1fr); }
+    .cat-1, .cat-2, .cat-3, .cat-4, .cat-5, .cat-6{ grid-column: span 1; grid-row: auto; }
+  }
+  @media (max-width: 500px){
+    .cat-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- journal / blog list ---------- */
+  .journal{ padding: 78px 0 90px; }
+  .journal-list{
+    border-top: 1px solid var(--hairline);
+  }
+  .journal-item{
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 28px;
+    align-items: baseline;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--hairline);
+    transition: opacity 0.2s ease;
+  }
+  .journal-item:hover{ opacity: 0.72; }
+  .journal-tag{
+    font-size: 13.5px;
+    color: var(--wine);
+  }
+  .journal-title{
+    font-family: 'Fraunces', serif;
+    font-size: 21px;
+  }
+  .journal-dek{
+    display: block;
+    margin-top: 6px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    font-family: 'Work Sans', sans-serif;
+  }
+  .journal-read{
+    font-size: 14px;
+    color: var(--forest);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px){
+    .journal-item{ grid-template-columns: 1fr; gap: 6px; }
+    .journal-read{ margin-top: 4px; }
+  }
+
+  /* ---------- newsletter ---------- */
+  .newsletter{
+    background: var(--forest);
+    color: var(--card);
+    padding: 68px 0;
+  }
+  .newsletter-inner{
+    max-width: 560px;
+  }
+  .newsletter h2{
+    color: var(--card);
+    font-size: clamp(26px, 3vw, 34px);
+  }
+  .newsletter p{
+    margin-top: 14px;
+    color: #D7DED1;
+    font-size: 15.5px;
+  }
+  .newsletter-form{
+    margin-top: 26px;
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(251,249,244,0.5);
+    max-width: 420px;
+  }
+  .newsletter-form input{
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 4px;
+    color: var(--card);
+    font-family: 'Work Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+  }
+  .newsletter-form input::placeholder{ color: #A9B7A0; }
+  .newsletter-form button{
+    background: none;
+    border: none;
+    color: var(--card);
+    font-size: 15px;
+    cursor: pointer;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--card);
+  }
+
+  /* ---------- about ---------- */
+  .about{
+    padding: 80px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+  .about p{ color: var(--ink-soft); font-size: 16px; max-width: 48ch; }
+  .about-quote{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--forest-deep);
+    border-left: 2px solid var(--sand);
+    padding-left: 24px;
+  }
+  @media (max-width: 760px){
+    .about{ grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top: 1px solid var(--hairline);
+    padding: 40px 0 48px;
+  }
+  .footer-top{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .footer-links{ display: flex; gap: 22px; }
+  .footer-links a:hover{ color: var(--forest); }
+  .disclosure{
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+    color: var(--ink-soft);
+    max-width: 70ch;
+  }
+
+  a.cat-card{ color: inherit; text-decoration: none; }
+  a.cat-card:hover .go{ color: var(--forest-deep); border-bottom-width: 2px; }
+  .cat-card.is-soon{ cursor: default; }
+  .cat-card.is-soon:hover{ background: var(--card); }
+  .cat-card.is-soon .go{ border-bottom-color: transparent; color: var(--ink-soft); }
+  .all-posts-link{ margin: 26px 0 0; font-size: 15px; }
+  .all-posts-link a{ color: var(--forest); border-bottom: 1px solid var(--forest); padding-bottom: 1px; }
+  .all-posts-link a:hover{ color: var(--forest-deep); border-bottom-width: 2px; }
+  .home-search{ display: flex; gap: 0; margin-top: 18px; max-width: 460px; border: 1px solid var(--hairline); background: var(--card); }
+  .home-search input{ flex: 1; min-width: 0; border: none; background: transparent; font: inherit; font-size: 15.5px; padding: 13px 14px; color: var(--ink); outline: none; }
+  .home-search input:focus-visible{ outline: 2px solid var(--forest); outline-offset: -2px; }
+  .home-search button{ border: none; background: var(--forest); color: var(--card); font: inherit; font-size: 15px; padding: 0 20px; cursor: pointer; }
+  .home-search button:hover{ background: var(--forest-deep); }
+
+  /* ---------- hero artwork, built from the brand logo palette ---------- */
+  :root{ --blush:#F3E7DE; --terra:#B96A4E; --cocoa:#5C4033; }
+  .hero-art{ position: relative; width: 100%; max-width: 470px; margin-left: auto; aspect-ratio: 5 / 6; }
+  .arch-bg{ position: absolute; left: 8%; top: 0; width: 80%; height: 90%; background: var(--blush); border-radius: 999px 999px 10px 10px; }
+  .arch-ring{ position: absolute; left: 12%; top: 3%; width: 72%; height: 84%; border: 1.5px solid var(--terra); border-radius: 999px 999px 8px 8px; opacity: .6; }
+  .arch{ position: absolute; left: 15%; top: 6%; width: 66%; height: 78%; border-radius: 999px 999px 6px 6px; overflow: hidden; background: var(--card); display: block; }
+  .arch img{ width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; display: block; transition: transform .7s ease; }
+  .arch:hover img{ transform: scale(1.05); }
+  .chip{ position: absolute; display: block; overflow: hidden; background: var(--card); border: 6px solid var(--bg); box-shadow: 0 12px 30px rgba(92,64,51,.16); transition: transform .3s ease; }
+  .chip:hover{ transform: translateY(-4px); }
+  .chip img{ width: 100%; height: 100%; display: block; object-fit: contain; }
+  .chip-a{ right: -3%; bottom: 0; width: 35%; aspect-ratio: 1; border-radius: 14px; }
+  .chip-a img{ object-fit: cover; }
+  .chip-b{ right: 0; top: 9%; width: 25%; aspect-ratio: 1; border-radius: 50%; }
+  .chip-b img{ padding: 8%; }
+  .mark{ position: absolute; left: 0; bottom: 3%; width: 36%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 16px 36px rgba(92,64,51,.2); }
+  .mark img{ width: 100%; height: 100%; display: block; border-radius: 50%; }
+  @media (max-width: 860px){ .hero-art{ max-width: 380px; margin: 0 auto; } }
+
+  /* ---------- illustrated hero + category cards ---------- */
+  .arch svg{ width: 100%; height: 100%; display: block; transition: transform .7s ease; }
+  .arch:hover svg{ transform: scale(1.05); }
+  .chip svg{ width: 100%; height: 100%; display: block; }
+  .chip-a, .chip-b{ background: var(--card); }
+  .cats{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cat{ display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--hairline); overflow: hidden; color: inherit; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+  a.cat:hover{ transform: translateY(-4px); box-shadow: 0 16px 34px rgba(92,64,51,.13); }
+  .cat-art{ aspect-ratio: 360 / 220; overflow: hidden; }
+  .cat-art svg{ width: 100%; height: 100%; display: block; transition: transform .5s ease; }
+  a.cat:hover .cat-art svg{ transform: scale(1.05); }
+  .cat.is-soon .cat-art{ opacity: .6; filter: saturate(.6); }
+  .cat-body{ padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+  .cat-body h3{ font-size: 22px; margin: 0 0 8px; }
+  .cat-body p{ margin: 0 0 18px; font-size: 15px; color: var(--ink-soft); flex: 1; }
+  .cat-go{ align-self: flex-start; font-size: 14px; color: var(--forest); border-bottom: 1px solid var(--forest); padding-bottom: 1px; }
+  a.cat:hover .cat-go{ border-bottom-width: 2px; }
+  .cat-go.soon{ border: none; padding: 4px 11px; border-radius: 999px; background: var(--blush); color: var(--terra); font-size: 12.5px; letter-spacing: .02em; }
+  @media (max-width: 960px){ .cats{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px){ .cats{ grid-template-columns: 1fr; gap: 18px; } }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <div class="logo">The Accessory Edit</div>
+      <nav class="nav-links">
+        <a href="#categories">Categories</a>
+        <a href="#journal">Journal</a>
+        <a href="all-posts.html">All posts</a>
+        <a href="#about">About</a>
+        <a href="#newsletter">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Small things,<br>arranged with care.</h1>
+        <p>A running edit of home and personal accessories worth making room for: pieces that quietly improve a space or an outfit, with the details worth checking before you buy.</p>
+        <a class="hero-cta" href="#categories">Browse the edit</a>
+        <form class="home-search" action="all-posts.html" method="get" role="search">
+          <input type="search" name="q" placeholder="Search products, like “lamp” or “vase”" aria-label="Search products and posts" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <div class="hero-art">
+        <div class="arch-bg" aria-hidden="true"></div>
+        <div class="arch-ring" aria-hidden="true"></div>
+        <a class="arch" href="blog-aesthetic-lighting-edit.html#furniture" aria-label="See the furniture and lighting picks">
+          <svg viewBox="0 0 320 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a styled console table with a vase of pampas grass, a table lamp and a round mirror">
+            <defs>
+              <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0DACB"/><stop offset="1" stop-color="#F8EEE6"/></linearGradient>
+              <linearGradient id="mirG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9DDD3"/></linearGradient>
+              <radialGradient id="glowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF4DC" stop-opacity=".95"/><stop offset="1" stop-color="#FFF4DC" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="320" height="450" fill="url(#wallG)"/>
+            <circle cx="104" cy="128" r="92" fill="#FBF3EC" opacity=".7"/>
+            <rect y="372" width="320" height="78" fill="#E4CEBB"/>
+            <rect y="372" width="320" height="3" fill="#D5BAA5"/>
+            <ellipse cx="160" cy="416" rx="136" ry="20" fill="#D9A68C" opacity=".7"/>
+            <circle cx="214" cy="122" r="58" fill="#B96A4E"/>
+            <circle cx="214" cy="122" r="52" fill="url(#mirG)"/>
+            <path d="M180 106 A44 44 0 0 1 224 80" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85"/>
+            <circle cx="214" cy="222" r="58" fill="url(#glowG)"/>
+            <rect x="124" y="330" width="74" height="46" rx="17" fill="#FBF9F4"/>
+            <path d="M124 346 Q161 340 198 346" stroke="#EADFD6" stroke-width="3" fill="none"/>
+            <path d="M124 362 Q161 356 198 362" stroke="#EADFD6" stroke-width="3" fill="none"/>
+            <rect x="62" y="302" width="198" height="12" rx="3" fill="#5C4033"/>
+            <rect x="70" y="314" width="182" height="12" fill="#704E3F"/>
+            <rect x="72" y="326" width="9" height="48" fill="#5C4033"/>
+            <rect x="241" y="326" width="9" height="48" fill="#5C4033"/>
+            <path d="M104 246 Q95 208 86 170" stroke="#A98A70" stroke-width="2" fill="none"/>
+            <path d="M104 246 Q106 198 113 148" stroke="#A98A70" stroke-width="2" fill="none"/>
+            <path d="M104 246 Q118 214 131 184" stroke="#A98A70" stroke-width="2" fill="none"/>
+            <ellipse cx="85" cy="156" rx="8" ry="22" transform="rotate(-8 85 156)" fill="#EBD6C0"/>
+            <ellipse cx="114" cy="134" rx="9" ry="27" transform="rotate(5 114 134)" fill="#F4E5D5"/>
+            <ellipse cx="132" cy="170" rx="7" ry="20" transform="rotate(18 132 170)" fill="#E2C8AE"/>
+            <path d="M92 302 C80 284 84 262 98 254 L98 246 L110 246 L110 254 C124 262 128 284 116 302 Z" fill="#B96A4E"/>
+            <path d="M92 276 C98 281 110 281 118 276" stroke="#9E563B" stroke-width="2" fill="none"/>
+            <rect x="146" y="292" width="36" height="5" fill="#8FA38A"/>
+            <rect x="150" y="287" width="28" height="5" fill="#E7C9B4"/>
+            <circle cx="164" cy="279" r="7" fill="#B96A4E"/>
+            <ellipse cx="214" cy="278" rx="22" ry="24" fill="#5C4033"/>
+            <rect x="211" y="236" width="6" height="22" fill="#5C4033"/>
+            <path d="M188 238 L240 238 L228 192 L200 192 Z" fill="#FBF3EA"/>
+            <path d="M188 238 L240 238" stroke="#E5D3BF" stroke-width="3"/>
+            <ellipse cx="280" cy="392" rx="22" ry="5" fill="#CDB29C" opacity=".6"/>
+            <ellipse cx="271" cy="322" rx="9" ry="29" transform="rotate(-20 271 322)" fill="#8FA38A"/>
+            <ellipse cx="291" cy="318" rx="9" ry="31" transform="rotate(18 291 318)" fill="#A3B59A"/>
+            <ellipse cx="281" cy="308" rx="8" ry="31" fill="#7C9279"/>
+            <path d="M265 350 H297 L293 392 H269 Z" fill="#FBF9F4"/>
+          </svg>
+        </a>
+        <a class="chip chip-a" href="blog-fewer-better-vases.html" aria-label="See our vase picks"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#F3E7DE"/><path d="M50 84 C36 82 36 62 45 54 L45 46 L55 46 L55 54 C64 62 64 82 50 84Z" fill="#B96A4E"/><path d="M50 46 Q44 30 38 20" stroke="#8FA38A" stroke-width="2.5" fill="none"/><path d="M50 46 Q56 28 64 18" stroke="#8FA38A" stroke-width="2.5" fill="none"/><ellipse cx="37" cy="19" rx="5" ry="10" transform="rotate(-20 37 19)" fill="#A3B59A"/><ellipse cx="65" cy="17" rx="5" ry="10" transform="rotate(22 65 17)" fill="#8FA38A"/></svg></a>
+        <a class="chip chip-b" href="blog-cozy-layers-bedroom.html" aria-label="See the cozy bedroom picks"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#FBF3EA"/><ellipse cx="30" cy="86" rx="15" ry="3.5" fill="#5C4033"/><path d="M30 86 V34 Q30 14 56 18" stroke="#5C4033" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M47 18 H67 L63 36 H51 Z" fill="#C9A24D"/><circle cx="57" cy="42" r="9" fill="#FFE9B0" opacity=".7"/></svg></a>
+        <div class="mark"><img src="brand-logo.png" alt="The Accessory Edit logo" width="320" height="320"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="statement">
+    <div class="wrap">
+      <p>Every pick here is chosen for its design and usefulness, and we point out what to check before you buy.</p>
+    </div>
+  </div>
+
+  <section id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where to start</h2>
+        <span class="count">6 categories</span>
+      </div>
+      <div class="cats">
+        <a class="cat" href="blog-aesthetic-lighting-edit.html">
+          <div class="cat-art"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="220" fill="#F3E7DE"/>
+  <path d="M214 126 V72 A44 44 0 0 1 302 72 V126 Z" fill="#FBF9F4"/><circle cx="258" cy="84" r="16" fill="#B96A4E"/><path d="M214 126 V112 Q236 96 258 108 T302 104 V126Z" fill="#8FA38A"/>
+  <ellipse cx="116" cy="158" rx="64" ry="9" fill="#5C4033"/><rect x="113" y="166" width="6" height="46" fill="#5C4033"/><ellipse cx="116" cy="212" rx="26" ry="5" fill="#5C4033"/>
+  <path d="M116 150 Q108 112 98 74" stroke="#A98A70" stroke-width="2.2" fill="none"/><path d="M116 150 Q118 106 126 62" stroke="#A98A70" stroke-width="2.2" fill="none"/><path d="M116 150 Q132 120 146 90" stroke="#A98A70" stroke-width="2.2" fill="none"/>
+  <ellipse cx="97" cy="62" rx="8" ry="22" transform="rotate(-8 97 62)" fill="#EBD6C0"/><ellipse cx="127" cy="46" rx="9" ry="26" transform="rotate(5 127 46)" fill="#FBF3EA"/><ellipse cx="147" cy="78" rx="7" ry="20" transform="rotate(18 147 78)" fill="#E2C8AE"/>
+  <path d="M103 158 C92 142 96 126 108 120 L108 114 L124 114 L124 120 C136 126 140 142 129 158 Z" fill="#B96A4E"/></svg></div>
+          <div class="cat-body"><h3>Home Decor</h3><p>Lamps, vases, mirrors, and small objects that set the tone of a room without shouting about it.</p><span class="cat-go">Explore the edit</span></div>
+        </a>
+        <a class="cat" href="blog-kitchen-upgrades.html">
+          <div class="cat-art"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="220" fill="#DCE4D6"/>
+  <rect x="30" y="150" width="300" height="9" rx="2" fill="#5C4033"/>
+  <path d="M58 112 H146 C146 144 126 150 102 150 C78 150 58 144 58 112Z" fill="#FBF9F4"/><rect x="56" y="106" width="92" height="8" rx="3" fill="#B96A4E"/>
+  <path d="M180 150 C170 140 170 108 182 92 L182 84 H208 L208 92 C222 108 222 140 210 150Z" fill="#B96A4E"/><path d="M208 100 C230 98 230 126 208 128" stroke="#B96A4E" stroke-width="7" fill="none"/>
+  <rect x="252" y="124" width="46" height="26" rx="5" fill="#FBF9F4"/><rect x="258" y="98" width="46" height="26" rx="5" fill="#E9C9B6"/>
+  <rect x="318" y="60" width="7" height="90" rx="3" transform="rotate(14 318 105)" fill="#8B5E45"/><ellipse cx="311" cy="62" rx="11" ry="16" transform="rotate(14 311 62)" fill="#8B5E45"/></svg></div>
+          <div class="cat-body"><h3>Kitchen &amp; Dining</h3><p>Cookware, containers, and serving pieces built for daily use.</p><span class="cat-go">Explore the edit</span></div>
+        </a>
+        <a class="cat" href="blog-small-space-storage.html">
+          <div class="cat-art"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="220" fill="#EBDDCB"/>
+  <rect x="86" y="86" width="188" height="108" rx="10" fill="#FBF9F4"/><rect x="86" y="86" width="188" height="12" rx="6" fill="#5C4033"/>
+  <rect x="100" y="106" width="76" height="78" rx="5" fill="#F0E6DA"/><rect x="184" y="106" width="76" height="78" rx="5" fill="#F0E6DA"/>
+  <circle cx="162" cy="146" r="4" fill="#B96A4E"/><circle cx="198" cy="146" r="4" fill="#B96A4E"/>
+  <rect x="104" y="194" width="8" height="16" fill="#5C4033"/><rect x="248" y="194" width="8" height="16" fill="#5C4033"/>
+  <path d="M120 86 C120 56 168 56 168 86Z" fill="#B96A4E"/><path d="M128 76 H160 M126 68 H162" stroke="#9E563B" stroke-width="2"/>
+  <rect x="196" y="62" width="60" height="9" rx="3" fill="#8FA38A"/><rect x="200" y="53" width="52" height="9" rx="3" fill="#E7C9B4"/><rect x="198" y="44" width="56" height="9" rx="3" fill="#FBF9F4"/></svg></div>
+          <div class="cat-body"><h3>Storage &amp; Order</h3><p>Systems for the drawers, entryways, and closets that never quite behave.</p><span class="cat-go">Explore the edit</span></div>
+        </a>
+        <div class="cat is-soon">
+          <div class="cat-art"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="220" fill="#F0D6C9"/>
+  <path d="M138 84 C138 30 222 30 222 84" stroke="#5C4033" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M118 84 H242 L252 192 Q252 200 244 200 H116 Q108 200 108 192 Z" fill="#5C4033"/><rect x="108" y="118" width="144" height="7" fill="#B96A4E"/>
+  <rect x="236" y="138" width="86" height="58" rx="10" fill="#FBF9F4"/><path d="M236 156 H322" stroke="#B96A4E" stroke-width="6"/><circle cx="279" cy="156" r="6" fill="#C9A24D"/>
+  <ellipse cx="180" cy="206" rx="104" ry="8" fill="#5C4033" opacity=".12"/></svg></div>
+          <div class="cat-body"><h3>Bags &amp; Carry</h3><p>Everyday carry with good bones.</p><span class="cat-go soon">Coming soon</span></div>
+        </div>
+        <div class="cat is-soon">
+          <div class="cat-art"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="220" fill="#F1E6CB"/>
+  <ellipse cx="180" cy="172" rx="108" ry="26" fill="#5C4033"/><ellipse cx="180" cy="168" rx="96" ry="20" fill="#7A5645"/>
+  <circle cx="142" cy="118" r="28" fill="none" stroke="#B96A4E" stroke-width="9"/><circle cx="196" cy="100" r="38" fill="none" stroke="#C9A24D" stroke-width="9"/>
+  <circle cx="236" cy="142" r="20" fill="none" stroke="#FBF9F4" stroke-width="8"/><circle cx="108" cy="152" r="8" fill="#FBF9F4"/><circle cx="262" cy="160" r="8" fill="#C9A24D"/></svg></div>
+          <div class="cat-body"><h3>Jewelry &amp; Small Goods</h3><p>Personal accessories worth keeping.</p><span class="cat-go soon">Coming soon</span></div>
+        </div>
+        <a class="cat" href="blog-aesthetic-lighting-edit.html#bath">
+          <div class="cat-art"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="220" fill="#D9E5E0"/>
+  <rect x="40" y="176" width="280" height="10" rx="3" fill="#5C4033"/>
+  <rect x="62" y="100" width="64" height="76" rx="10" fill="#FBF9F4"/><rect x="62" y="100" width="64" height="12" rx="6" fill="#B96A4E"/><path d="M94 100 V86" stroke="#5C4033" stroke-width="3"/><path d="M94 84 C86 74 92 64 94 58 C96 64 102 74 94 84Z" fill="#E9A76A"/>
+  <rect x="158" y="136" width="108" height="40" rx="20" fill="#FBF9F4"/><circle cx="246" cy="156" r="20" fill="#F0E6DA"/><path d="M246 156 m-10 0 a10 10 0 1 1 10 10" stroke="#B96A4E" stroke-width="3" fill="none"/>
+  <rect x="172" y="106" width="82" height="30" rx="8" fill="#E9C9B6"/><rect x="184" y="84" width="58" height="22" rx="7" fill="#C9A24D" opacity=".85"/>
+  <rect x="284" y="104" width="30" height="72" rx="8" fill="#8FA38A"/><rect x="292" y="92" width="14" height="14" rx="3" fill="#5C4033"/></svg></div>
+          <div class="cat-body"><h3>Bath &amp; Self-Care</h3><p>Candles, lamps, and mats for the quiet rituals corner.</p><span class="cat-go">Explore the edit</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="journal" id="journal">
+    <div class="wrap">
+      <div class="section-head" style="padding-top:0;">
+        <h2>From the journal</h2>
+        <span class="count">Latest entries</span>
+      </div>
+      <div class="journal-list">
+        <a class="journal-item" href="blog-little-extras-patches-sweeper-topper.html">
+          <span class="journal-tag">Home</span>
+          <span>
+            <span class="journal-title">Little Extras: Pimple Patches, a Lawn Sweeper and a Lighted Santa Tree Topper</span>
+            <span class="journal-dek">Three different finds: pimple patches, a lawn sweeper, and a lighted Santa tree topper.</span>
+          </span>
+          <span class="journal-read">Read the piece</span>
+        </a>
+        <a class="journal-item" href="blog-lights-plants-curtains.html">
+          <span class="journal-tag">Decor</span>
+          <span>
+            <span class="journal-title">Lights, Plants and Curtains: Motion Sensor Lights, an LED Planter, a Bamboo Tree and Cream Curtains</span>
+            <span class="journal-dek">Lights, greenery, and curtains that soften a room.</span>
+          </span>
+          <span class="journal-read">Read the piece</span>
+        </a>
+        <a class="journal-item" href="blog-kitchen-gadgets-creami-sealer.html">
+          <span class="journal-tag">Kitchen</span>
+          <span>
+            <span class="journal-title">Kitchen Gadgets: Ninja CREAMi, a Vacuum Sealer and an Adjustable Cabinet Organizer</span>
+            <span class="journal-dek">A dessert maker, a food sealer, and an organizer for cabinets.</span>
+          </span>
+          <span class="journal-read">Read the piece</span>
+        </a>
+        <a class="journal-item" href="blog-living-room-furniture-screens.html">
+          <span class="journal-tag">Furniture</span>
+          <span>
+            <span class="journal-title">Living Room Furniture and Screens: End Table, Sofa Bed, Cloud Sectional, Gold Bookshelf and a Portable Screen</span>
+            <span class="journal-dek">Furniture and a rolling screen for flexible living rooms.</span>
+          </span>
+          <span class="journal-read">Read the piece</span>
+        </a>
+        <a class="journal-item" href="blog-closet-laundry-jewelry-storage.html">
+          <span class="journal-tag">Storage</span>
+          <span>
+            <span class="journal-title">Closet, Laundry and Jewelry Storage: Drying Rack, Ironing Board, Vacuum Bags and Jewelry Cabinets</span>
+            <span class="journal-dek">Laundry and closet helpers, two ways to store jewelry, and a slim bathroom basket.</span>
+          </span>
+          <span class="journal-read">Read the piece</span>
+        </a>
+        <a class="journal-item" href="blog-wrapping-desk-paperwork-helpers.html">
+          <span class="journal-tag">Home</span>
+          <span>
+            <span class="journal-title">Wrapping, Desk and Paperwork Helpers: Tape Dispensers, a Charging Station and a Document Organizer</span>
+            <span class="journal-dek">Tape dispensers for wrapping and crafts, plus a charging station and a folio for paperwork.</span>
+          </span>
+          <span class="journal-read">Read the piece</span>
+        </a>
+      </div>
+      <p class="all-posts-link"><a href="all-posts.html">View all posts</a></p>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <div class="wrap">
+      <div class="newsletter-inner">
+        <h2>One good find a week.</h2>
+        <p>No noise, no daily emails — just the pieces worth knowing about, sent when there's something worth sending.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="you@email.com" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap" style="display:grid; grid-template-columns: 1fr 1fr; gap: 64px;">
+      <div>
+        <h2 style="font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px;">About The Accessory Edit</h2>
+        <p>The Accessory Edit started as a running list of home and personal accessories worth a closer look. It has grown into a careful edit of products we find well designed and useful, with honest notes on what to check before you buy.</p>
+      </div>
+      <div class="about-quote">
+        We're not chasing trends here. We're chasing the things you stop noticing because they just work.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <span>© 2026 The Accessory Edit</span>
+        <div class="footer-links">
+          <a href="#categories">Categories</a>
+          <a href="#journal">Journal</a>
+          <a href="#about">About</a>
+          <a href="all-posts.html">All posts</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <p class="disclosure">The Accessory Edit is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
